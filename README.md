@@ -42,13 +42,13 @@ PromptLens 是一款 Chrome / Edge 图片反向提示词扩展。它可以分析
 
 ### 我正在使用的 API（友情推荐）
 
-我自己使用的是 [Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) 的聚合型 API，一个 API Key 可以使用平台上的众多热门模型。目前我搭配 PromptLens 使用的是 `gemini-3.1-pro`，成本非常低：按我目前的实际使用情况，单张图片通常不到 **US$0.01**。实际费用会随图片、提示词长度和平台定价变化，请以 Kie AI 的实时账单为准。**有兴趣的可以尝试，友情推荐，自行判断！**
+我自己使用的是 [Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) 的聚合型 API，一个 API Key 可以使用平台上的众多热门模型。目前我搭配 PromptLens 使用的是 `gemini-3-8-flash-openai`，成本非常低：按我目前的实际使用情况，单张图片通常不到 **US$0.01**。实际费用会随图片、提示词长度和平台定价变化，请以 Kie AI 的实时账单为准。**有兴趣的可以尝试，友情推荐，自行判断！**
 
 PromptLens 配置格式：
 
-- **API Base URL：** `https://api.kie.ai/gemini-3.1-pro/v1`
+- **API Base URL：** `https://api.kie.ai/gemini-3-8-flash-openai/v1`
 - **API Key：** 你自己的 API Key
-- **Model：** `gemini-3.1-pro`
+- **Model：** `gemini-3-8-flash-openai`
 
 了解更多：[Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4)
 
@@ -62,15 +62,16 @@ PromptLens 配置格式：
 
 ### 下载
 
-前往 [Releases](https://github.com/binghe1980/PromptLens/releases/latest) 下载 `PromptLens-v1.1.1.zip`，然后解压。也可以使用[直接下载链接](https://github.com/binghe1980/PromptLens/releases/latest/download/PromptLens-v1.1.1.zip)。
+前往 [Releases](https://github.com/binghe1980/PromptLens/releases/latest) 下载 `PromptLens-v1.1.2.zip`，然后解压。也可以使用[直接下载链接](https://github.com/binghe1980/PromptLens/releases/latest/download/PromptLens-v1.1.2.zip)。
 
-版本规划：当前版本为 `1.1.1`；`1.1.x` 用于兼容修复与质量优化，下一项向后兼容的新功能使用 `1.2.0`，不兼容变更才升级到 `2.0.0`。
+版本规划：当前版本为 `1.1.2`；`1.1.x` 用于兼容修复与质量优化，下一项向后兼容的新功能使用 `1.2.0`，不兼容变更才升级到 `2.0.0`。
 
-#### v1.1.1 更新
+#### v1.1.2 更新
 
-- 修复部分 API 平台使用纯文字连接测试时显示成功、实际识图却失败，导致反复返回配置页面的问题；现在连接测试会验证真实图片输入，并且只在验证成功后保存配置。
-- 优化多场景提示词精度：根据人像、产品、建筑、设计等图片类型，自适应补充构图、光线、材质、景深和成像质感；仍保持单次模型请求，不增加额外分析轮次。
-- 修复少数网页或浏览器字体渲染状态下，语言切换与“复制”按钮文字偶发偏移的问题。
+- 连接测试改为校验随机测试图中的图形、颜色和数字，只有真实识别通过才保存配置；API 失败时显示简洁、脱敏的实际错误原因。
+- 识图只读取最终回答，不再把 API 单独返回的思考内容当作提示词；明确识别空结果与截断输出，官方 DeepSeek 请求关闭思考模式。
+- 修复长标题、关键词和正文挤出复制与语言切换栏的问题；提示词内部滚动，切换语言或打开结果时从开头显示，支持全文复制。
+- 采用“5S 基础检查＋不同图片类型的专业细节”，优先保留影响还原的可见结构、构图、色彩、材质和文字；不设固定字数，简单图简洁、复杂图按需展开，不为详细而凑字。仍保持单次正式识图请求。
 
 ### Chrome 安装
 
@@ -132,15 +133,16 @@ PromptLens is a Chrome / Edge reverse-prompt extension. It analyzes webpage imag
 
 ### Download
 
-Open [Releases](https://github.com/binghe1980/PromptLens/releases/latest), download `PromptLens-v1.1.1.zip`, and unzip it. A [direct download link](https://github.com/binghe1980/PromptLens/releases/latest/download/PromptLens-v1.1.1.zip) is also available.
+Open [Releases](https://github.com/binghe1980/PromptLens/releases/latest), download `PromptLens-v1.1.2.zip`, and unzip it. A [direct download link](https://github.com/binghe1980/PromptLens/releases/latest/download/PromptLens-v1.1.2.zip) is also available.
 
-Version plan: the current release is `1.1.1`; `1.1.x` is reserved for compatible fixes and quality improvements, the next backward-compatible feature release will be `1.2.0`, and breaking changes will use `2.0.0`.
+Version plan: the current release is `1.1.2`; `1.1.x` is reserved for compatible fixes and quality improvements, the next backward-compatible feature release will be `1.2.0`, and breaking changes will use `2.0.0`.
 
-#### What's new in v1.1.1
+#### What's new in v1.1.2
 
-- Fixed a setup loop affecting some API providers where a text-only connection test passed but real image analysis failed. Connection testing now verifies actual image input, and settings are saved only after successful validation.
-- Improved scene-adaptive prompt precision for portraits, products, architecture, and design images by selectively describing composition, lighting, materials, depth, and rendering finish. The extension still uses a single model request with no extra analysis pass.
-- Fixed occasional text alignment shifts in the language selector and **Copy** button on certain webpages or browser font-rendering states.
+- Connection testing now checks shapes, colors, and digits in a randomized test image before saving settings. API failures show concise, redacted explanations of the actual error.
+- Analysis reads only the final answer, never a separate API reasoning field. Empty or truncated output is rejected, and thinking mode is disabled for official DeepSeek requests.
+- Fixed long titles, keywords, and prompts pushing the copy and language controls out of view. Prompt content scrolls internally, opens from the beginning, and supports full-text copying.
+- Added a 5S baseline check plus image-type-specific detail rules, prioritizing visible structure, composition, colors, materials, and text needed for reconstruction. Prompt length follows the image without fixed word counts or padding. Formal analysis still uses a single request.
 
 ### Install on Chrome
 
@@ -173,13 +175,13 @@ Version plan: the current release is `1.1.1`; `1.1.x` is reserved for compatible
 
 ### The API I use (personal recommendation)
 
-I use the [Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) aggregated API, which provides access to many popular models with one API key. My current PromptLens model is `gemini-3.1-pro`. Based on my own recent usage, analyzing one image usually costs less than **US$0.01**. Actual cost depends on the image, prompt length, and current platform pricing. **Feel free to try it, but evaluate it for yourself.**
+I use the [Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) aggregated API, which provides access to many popular models with one API key. My current PromptLens model is `gemini-3-8-flash-openai`. Based on my own recent usage, analyzing one image usually costs less than **US$0.01**. Actual cost depends on the image, prompt length, and current platform pricing. **Feel free to try it, but evaluate it for yourself.**
 
 PromptLens configuration:
 
-- **API Base URL:** `https://api.kie.ai/gemini-3.1-pro/v1`
+- **API Base URL:** `https://api.kie.ai/gemini-3-8-flash-openai/v1`
 - **API Key:** Your own API key
-- **Model:** `gemini-3.1-pro`
+- **Model:** `gemini-3-8-flash-openai`
 
 Learn more: [Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4)
 
