@@ -5,14 +5,16 @@
 <p align="center">
   <a href="https://github.com/binghe1980/PromptLens/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/binghe1980/PromptLens?display_name=tag&amp;style=plastic&amp;color=007ec6"></a>
   <a href="#安装与升级"><img alt="Platform: Chrome | Edge" src="https://img.shields.io/badge/Platform-Chrome%20%7C%20Edge-007ec6?style=plastic"></a>
-  <a href="https://github.com/binghe1980/PromptLens/releases/download/v1.4.0/PromptLens-v1.4.0.zip"><img alt="ZIP Size: 412 KiB" src="https://img.shields.io/badge/ZIP%20Size-412%20KiB-4c1?style=plastic"></a>
+  <a href="https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0.zip"><img alt="ZIP Size: 417 KiB" src="https://img.shields.io/badge/ZIP%20Size-417%20KiB-4c1?style=plastic"></a>
   <a href="#配置识图和生图"><img alt="Mode: API | CLI" src="https://img.shields.io/badge/Mode-API%20%7C%20CLI-007ec6?style=plastic"></a>
   <a href="LICENSE"><img alt="License: Proprietary" src="https://img.shields.io/badge/License-Proprietary-4c1?style=plastic"></a>
 </p>
 
 **看图提取提示词，改完就在原网页生图。** 适用于桌面版 Chrome 和 Edge。
 
-[下载 1.4.0 正式版](https://github.com/binghe1980/PromptLens/releases/download/v1.4.0/PromptLens-v1.4.0.zip) · [从旧版升级](#安装与升级) · [选 API 还是 CLI](#配置识图和生图) · [常见问题](#常见问题) · [English](#english)
+[下载 1.5.0 正式版](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0.zip) · [从旧版升级](#安装与升级) · [选 API 还是 CLI](#配置识图和生图) · [常见问题](#常见问题) · [English](#english)
+
+**1.5.0 新增悬停识图**　鼠标停在网页大图上，点右上角带橙色圆点的 PromptLens 图标，就能在原页提取提示词。移开鼠标，图标随即隐藏。[查看识图过程和结果](#从第一张图开始)
 
 ![新版创作页中橙色背景人像的两次生成结果，左为 V1，右为修改后的 V2](assets/studio.png)
 
@@ -24,7 +26,7 @@
 
 | 想做的事 | 从哪里开始 | 会发送什么 |
 | --- | --- | --- |
-| 只想拿到一段提示词 | 网页图片右键 → PromptLens，识图后点「复制」 | 识图服务收到图片，复制不调用模型 |
+| 只想拿到一段提示词 | 悬停点图标，或右键选择 PromptLens，识图后点「复制」 | 识图服务收到图片，复制不调用模型 |
 | 想马上看看提示词的效果 | 在浮窗改词，点橙色「生图」 | 普通生图只发送当前文字及生成要求 |
 | 画面大致满意，只想改一处 | 「调整这张」→ 写下要改和要保留的部分 →「生成新版」 | 当前生成图和修改要求发给生图服务 |
 | 想找出哪里不像 | 选两张不同的图，点「分析差异」并确认 | 两张图发给识图服务，采纳建议不会自动生图 |
@@ -37,16 +39,16 @@
 
 | 你的情况 | 下载与操作 |
 | --- | --- |
-| 第一次安装，或想用全新配置 | [标准包 · PromptLens-v1.4.0.zip](https://github.com/binghe1980/PromptLens/releases/download/v1.4.0/PromptLens-v1.4.0.zip)，解压后加载里面的 **PromptLens** 子文件夹 |
-| 正在用 1.0.x / 1.1.x 公开版，希望保留原配置、历史与收藏 | [原位升级包 · upgrade-1.x.zip](https://github.com/binghe1980/PromptLens/releases/download/v1.4.0/PromptLens-v1.4.0-upgrade-1.x.zip)，按下方步骤替换，保留原目录 |
-| 正在用固定 ID 的 1.3.x Dev | 用标准包原位替换。请先另存重要作品，避免开启另一份插件 |
+| 第一次安装，或想用全新配置 | [标准包 · PromptLens-v1.5.0.zip](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0.zip)，解压后加载里面的 **PromptLens** 子文件夹 |
+| 正在用 1.0.x / 1.1.x 公开版，或上次使用了 upgrade-1.x 包 | [原位升级包 · upgrade-1.x.zip](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0-upgrade-1.x.zip)，按下方步骤替换，保留原目录 |
+| 正在用 1.4.0 标准包或固定 ID 的 Dev 版 | 用标准包原位替换。请先另存重要作品，避免开启另一份插件 |
 
 **新安装**　解压到长期保留的位置。在 Chrome 打开 `chrome://extensions` 或在 Edge 打开 `edge://extensions`，启用开发者模式，点击「加载已解压的扩展程序」或「加载解压缩的扩展」。选择直接包含 `manifest.json` 的 **PromptLens** 文件夹。固定到工具栏，刷新已打开的网页。
 
-**原位升级**　先另存重要作品、备份原文件夹并记下扩展 ID。保持浏览器打开、开发者模式开启，关掉设置和创作页，把新包中 **PromptLens 子文件夹里的内容**替换到原加载文件夹，保持 `manifest.json` 的完整路径不变。在扩展管理页点「重新加载」，核对版本 1.4.0 与原 ID，再刷新网页。若浏览器提示新增权限，确认后启用。
+**原位升级**　先另存重要作品、备份原文件夹并记下扩展 ID。保持浏览器打开、开发者模式开启，关掉设置和创作页，把新包中 **PromptLens 子文件夹里的内容**替换到原加载文件夹，保持 `manifest.json` 的完整路径不变。在扩展管理页点「重新加载」，核对版本 1.5.0 与原 ID，再刷新网页。本版与 1.4.0 使用相同的浏览器权限。
 
 - **请勿先卸载。** 配置和作品保存在浏览器中，备份插件文件夹并不能备份作品。路径或 ID 改变可能看到空白历史。此时先停用新副本，核对原浏览器配置和原扩展，勿清空存储。
-- 两种包功能一致。标准包使用固定 ID，旧版升级包沿用原目录对应的 ID。**用过旧连接组件的用户也请重新运行新版安装程序**，本次包含本机助手安全更新。
+- 两种包功能一致。标准包使用固定 ID，旧版升级包沿用原目录对应的 ID。已安装 1.4.0 连接组件且检测正常的用户可以继续使用。仍在用更早版本组件的用户请运行新版安装程序。
 - 只用 API 到这里就装好了。Windows、Intel Mac 和 Linux 用户无需运行 `.command`。附带的可选本机组件仅适用于 Apple 芯片 Mac。
 
 ## 配置识图和生图
@@ -84,7 +86,7 @@ Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再�
 ### 已有 Codex 或 Antigravity CLI
 
 1. 在 Apple 芯片 Mac 上先安装并登录要用的 CLI，二选一即可。PromptLens 不会帮你安装 CLI，也不用把它的登录凭据填进插件。
-2. 在设置里选「本机 CLI」，选择 Codex 或 Antigravity（agy）。标准包用户双击压缩包解压后的「安装连接组件.command」。**旧版原位升级包**用户先点「复制插件 ID」，安装时粘贴。
+2. 在设置里选「本机 CLI」，选择 Codex 或 Antigravity（agy）。首次安装组件时，标准包用户双击压缩包解压后的「安装连接组件.command」。**旧版原位升级包**用户先点「复制插件 ID」，安装时粘贴。
 3. 切回设置自动检测，或点「重新检测」。检测只检查工具与登录状态，不会花生图额度。再分别保存识图、生图选择。Codex 默认快速识图，遇到密集文字可勾选「精细识图」。
 4. 组件按需运行，在当前系统用户的 Chrome 和 Edge 中注册。组件只有临时签名，未经 Apple 公证。如果系统阻止运行，请保留安全设置，改用 API。双击「卸载连接组件.command」可移除当前用户的共享连接，不会删除 CLI 或图片。
 
@@ -92,12 +94,27 @@ Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再�
 
 ## 从第一张图开始
 
-<p align="center"><img src="assets/upload.png" width="42%" alt="在工具栏浮窗选择本地图片"><img src="assets/parameters.png" width="42%" alt="打开提示词历史后，从生图按钮右侧设置比例和分辨率"></p>
+### 1. 在网页上选图
 
-1. **选图。** 网页图片右键选择 PromptLens。也可点工具栏图标，选择本地图片或按 ⌘V / Ctrl+V 粘贴，再点「开始识图」。本地单张上限 20 MB。浏览器内部页、扩展商店及部分受保护的图片无法直接识图，可在普通网页导入你有权使用的截图。
-2. **改词。** 底部「中 / EN / J」切换中文、英文和 JSON。可以直接编辑再复制。负面提示词出现时可展开或单独复制，收起状态也会记住。检查模型写出的文字和细节，尤其是画面里的小字。
-3. **定尺寸。** 橙色按钮左侧直接生图，右侧打开参数。默认跟随原图比例，可以改为横图或竖图。调整比例和分辨率不会提交请求，也不改复制的正文。按 Esc 收起。手动分辨率会记住，下一张图的比例重新跟随原图。
-4. **看结果。** 在同一网页查看原图、生成图或拖动滑杆对比。「再生成」使用当前提示词重新画一张。想保留当前结果的构图和细节，用「调整这张」。更多版本和风格功能在「创作页 ↗」。
+把鼠标停在一张大图上，点右上角的 **PromptLens 小图标**。遇到网站自带的「保存」按钮，图标会尽量让开。移开鼠标、滚动页面或按 Esc 即可隐藏。单纯悬停不会上传图片，也不消耗模型额度。
+
+也可以右键图片选择 **PromptLens**。有些推荐卡片上方盖着详情页链接，右键菜单里可能只有「复制链接」。这时先把鼠标停在图上，等小图标出现再点它。插件只会尝试识别指针下能明确匹配的图片。
+
+### 2. 等待识图完成
+
+点击后，网页上会显示「分析图像」、当前步骤和已用时间。请保留这个标签页，等待识图服务返回结果。
+
+<p align="center"><a href="assets/analyzing.png"><img src="assets/analyzing.png" width="100%" alt="网页上的 PromptLens 分析图像浮窗，正在理解画面，已用 1 秒"></a></p>
+
+### 3. 编辑、复制或继续生图
+
+识图完成后，可以在浮窗里直接改词。底部「中 / EN / J」切换中文、英文和 JSON，点「复制」取走当前内容。负面提示词可以展开查看、单独复制。点右上角「历史」，可以从右侧缩略图重新打开之前的结果。
+
+<p align="center"><a href="assets/prompt-history.png"><img src="assets/prompt-history.png" width="760" alt="识图完成后的浅蓝礼裙人像提示词，右侧展开历史，底部可复制或选择 768px 生图"></a></p>
+
+想试试改好的提示词，点橙色按钮右侧的尺寸即可设置比例和分辨率。默认跟随原图比例，手动分辨率会记住。调整参数不提交请求，也不会改动要复制的正文。点左侧「生图」才会开始手动生成。
+
+生成后，可在原网页拖动滑杆比较原图与新图。「再生成」按当前提示词重新画一张。「调整这张」适合想保留当前构图、只修改局部细节的情况。更多版本和风格功能在「创作页 ↗」。
 
 自动生图默认关闭。打开后，每次**新的识图成功**会把提示词发给所选生图服务，使用默认尺寸并消耗额度。查看历史、打开创作页或「我的创作」都不会触发这个流程。
 
@@ -130,9 +147,10 @@ Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再�
 
 ## 常见问题
 
+- **看不到悬停图标。** 先重新加载扩展并刷新网页。小头像、画布、受保护图片或多张图片重叠的卡片可能没有入口。可以在普通网页点工具栏的 PromptLens，选择本地图片或按 ⌘V / Ctrl+V 粘贴有权使用的截图，再点「开始识图」。本地单张上限 20 MB。
 - **识图成功，生图报错。** 先检查生图方式是否单独保存，模型是否有 Images 权限。普通生图成功而改图失败，优先检查编辑接口和图片权限。
 - **等了很久或提示额度不足。** 请保留发起任务的网页或创作页。可收起预览，稍后查看。停止等待、断网或超时后服务端仍可能扣费，先核对服务记录。额度恢复后再试，或自行切换服务。
-- **升级后按钮没变化。** 在扩展管理中确认加载的是 1.4.0，重新加载扩展并刷新原网页。确认只启用了一个版本。
+- **升级后按钮没变化。** 在扩展管理中确认加载的是 1.5.0，重新加载扩展并刷新原网页。确认只启用了一个版本。
 - **找不到原图。** 历史通常只有压缩预览。需要原件的比较或参考操作，请在创作页重新添加图片。
 
 ## 隐私和权限
@@ -150,9 +168,9 @@ Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再�
 
 ### Install or update
 
-- **New installation** — [Download the standard 1.4.0 ZIP](https://github.com/binghe1980/PromptLens/releases/download/v1.4.0/PromptLens-v1.4.0.zip). Extract it to a permanent location. Enable Developer mode in `chrome://extensions` or `edge://extensions`, choose Load unpacked and select the inner **PromptLens** directory containing `manifest.json`. Refresh open tabs.
-- **Upgrading from public 1.0.x or 1.1.x** — [Use the in-place upgrade ZIP](https://github.com/binghe1980/PromptLens/releases/download/v1.4.0/PromptLens-v1.4.0-upgrade-1.x.zip). Back up important images separately. Keep the browser open with Developer mode enabled. Close the studio and settings, replace the contents of the existing extension directory without changing its path, then reload the extension. Check that its ID is unchanged. Do not uninstall first. Fixed-ID 1.3.x Dev users should follow the same steps using the standard ZIP.
-- Only the optional CLI bridge requires an Apple Silicon Mac. API users can skip both command files. Existing CLI users should reinstall the updated bridge. GitHub’s source archives contain documentation and screenshots only.
+- **New installation** — [Download the standard 1.5.0 ZIP](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0.zip). Extract it to a permanent location. Enable Developer mode in `chrome://extensions` or `edge://extensions`, choose Load unpacked and select the inner **PromptLens** directory containing `manifest.json`. Refresh open tabs.
+- **Upgrading from public 1.0.x, 1.1.x or any upgrade-1.x package** — [Use the in-place upgrade ZIP](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0-upgrade-1.x.zip). Back up important images separately. Keep the browser open with Developer mode enabled. Close the studio and settings, replace the contents of the existing extension directory without changing its path, then reload the extension. Check that its ID is unchanged. Do not uninstall first. Users of the 1.4.0 standard ZIP or a fixed-ID Dev build should follow the same steps with the standard ZIP.
+- Only the optional CLI bridge requires an Apple Silicon Mac. API users can skip both command files. Keep a working 1.4.0 bridge. Update older bridges using the included installer. GitHub’s source archives contain documentation and screenshots only.
 
 ### Choose services independently
 
@@ -168,9 +186,17 @@ Enter the base URL, your key and model ID. Remote endpoints require HTTPS and mu
 
 For CLI use, sign in to Codex or Antigravity (agy) first. Run `安装连接组件.command` once. With the legacy upgrade ZIP, copy the extension ID from Settings and paste it when prompted. Return to Settings, check connectivity and save each selection. The helper has an ad hoc signature and is not notarized by Apple. If blocked, keep system protections enabled and use the API option. CLI tools can still transmit data to cloud services and consume account quota.
 
+### Hover to extract a prompt
+
+Hover over a large image and click the **PromptLens icon with the orange dot** near the upper-right corner. It disappears when you move away, scroll or press Esc. Hovering alone never sends an image to a model or uses your quota. The icon also works on some linked cards where the browser shows only link actions.
+
+The first screenshot shows analysis in progress. The second shows the editable prompt and the open history panel. Open either image to see the full screenshot.
+
+<p align="center"><a href="assets/analyzing.png"><img src="assets/analyzing.png" width="52%" alt="Analysis in progress with elapsed time"></a> <a href="assets/prompt-history.png"><img src="assets/prompt-history.png" width="33%" alt="Editable prompt, negative prompt, history and generation size"></a></p>
+
 ### Create, compare and keep the results
 
-1. Right-click an image and choose PromptLens, or open the toolbar panel to select or paste an image. Edit the prompt, switch languages or copy negative prompts separately.
+1. You can also right-click an image and choose PromptLens. If the icon is missing on a canvas, small image or layered card, open the toolbar panel to select a local file or paste a screenshot you have permission to use. Edit the prompt, switch languages or copy negative prompts separately.
 2. Click the right side of the orange button to choose ratio and target size. Click the left side to generate. Automatic generation is off by default and only applies to new successful analyses. Opening history or the studio never starts a generation.
 3. Use **调整这张** to submit the selected image with a change request. Each success keeps a new version. Compare side by side or drag the slider. **分析差异** sends both images to your vision service. Review the suggested edits before manually generating again.
 4. In style mode, extract the style from a reference, lock its description and change the subject. The lock protects the text and cannot guarantee identical results. Save styles for later or start from a blank prompt.
@@ -178,7 +204,7 @@ For CLI use, sign in to Codex or Antigravity (agy) first. Run `安装连接组�
 
 ### Privacy and storage
 
-The screenshots show two existing outputs from one revision workflow, reopened in a clean profile. No new images were generated for this guide. The original reference photograph and credentials are excluded.
+The studio comparison shows two existing outputs from one revision workflow, reopened in a clean profile. No new images were generated for this guide. The original reference photograph and credentials are excluded.
 
 Credentials stay in local extension storage, separate from the webpage. They are sent to your configured API for authentication. Protect the browser profile as local storage is not a password vault. Vision requests use re-encoded pixels without source URLs. Image edits may include original file metadata. Use trusted sites and services. Interrupted requests may still incur charges. Check the provider before retrying.
 
