@@ -1,3 +1,5 @@
+<p align="center"><strong><a href="./README.md">简体中文</a></strong>　·　<a href="./README.en.md">English</a></p>
+
 <p align="center">
   <img src="assets/promptlens-banner.png" alt="PromptLens — Turn Images Into Prompts" width="100%">
 </p>
@@ -12,7 +14,7 @@
 
 **看图提取提示词，改完就在原网页生图。** 适用于桌面版 Chrome 和 Edge。
 
-[下载 1.5.0 正式版](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0.zip) · [从旧版升级](#安装与升级) · [选 API 还是 CLI](#配置识图和生图) · [常见问题](#常见问题) · [English](#english)
+[下载 1.5.0 正式版](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0.zip) · [从旧版升级](#安装与升级) · [选 API 还是 CLI](#配置识图和生图) · [Kie AI 识图配置](#kie-ai-识图配置) · [常见问题](#常见问题)
 
 **1.5.0 新增悬停识图**　鼠标停在网页大图上，点右上角带橙色圆点的 PromptLens 图标，就能在原页提取提示词。移开鼠标，图标随即隐藏。[查看识图过程和结果](#从第一张图开始)
 
@@ -55,12 +57,11 @@
 
 在普通网页点击插件图标，点浮窗右上角「设置」。**只做识图就只配置识图**。想要生图，再单独选择生图方式并保存。两边可以用不同服务，例如识图用 API，生图用 Codex。切换方式会保留另一边的配置，失败时不会替你切换或重试。
 
-<details>
-<summary>查看新版设置页，包含两个独立开关、自动生图和存储管理</summary>
+### 新版设置页
 
-<img src="assets/settings.png" width="640" alt="设置页示例，两个密钥框均为空">
+识图和生图各有一个开关。下图还展示了自动生图选项和存储管理入口。
 
-</details>
+<p align="center"><img src="assets/settings.png" width="640" alt="PromptLens 设置页，识图和生图可分别选择外部 API 或本机 CLI，下方是自动生图和存储管理"></p>
 
 ### 有自己的 API
 
@@ -76,12 +77,24 @@
 
 Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再拼接上表的请求路径，也不要把密钥写进地址。远程服务须使用 HTTPS，本机回环服务可使用 HTTP。接口应直接响应，带密钥的请求不跟随重定向。
 
-<details>
-<summary>一个识图配置示例 · Kie AI</summary>
+### Kie AI 识图配置
 
-曾用 [Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) 的 `https://api.kie.ai/gpt-5-2/v1` 搭配 `gpt-5-2` 做识图。请填自己的密钥，以账号当前可用模型和测试结果为准。这个例子仅用于说明识图配置，生图请另行确认协议和权限。链接含推荐参数，可能用于推广统计。价格和隐私条款以服务商为准。
+> [!TIP]
+> **[前往 Kie AI 获取 API Key](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) · 商业推广链接**
+>
+> 如果你想用一把密钥尝试不同的识图模型，可在 Kie AI 开通服务。打开 PromptLens 设置，在「识图方式」选择「外部 API」，再从下方选一组配置。
+>
+> **先试 Gemini 3.6 Flash**<br>
+> API Base URL　`https://api.kie.ai/gemini-3-6-flash-openai/v1`<br>
+> 视觉模型　`gemini-3-6-flash-openai`
+>
+> **也可试 Gemini 4 Hydrogen**<br>
+> API Base URL　`https://api.kie.ai/gemini-4-hydrogen-openai/v1`<br>
+> 视觉模型　`gemini-4-hydrogen-openai`
+>
+> **从 `gpt-5-2` 切换时，地址和模型要一起换。** 地址填到 `/v1` 即可。更换地址后重新填入自己的 API Key，点击「测试并保存识图 API」。测试会发送一张小图，可能消耗额度。
 
-</details>
+这两组配置供识图试用。Kie 的接口示例用图片网址，PromptLens 直接发送内嵌图片。请以插件的图片测试结果为准。生图需要单独配置。上方推广链接含推荐参数，价格、模型权限和隐私条款以 Kie AI 为准。
 
 ### 已有 Codex 或 Antigravity CLI
 
@@ -160,58 +173,6 @@ Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再�
 - 网站访问和脚本权限用于浮窗、读取所选图片及访问自定义接口。剪贴板用于主动粘贴，后台文档用于接收原页生图文件，下载权限在另存时申请，本机通信连接可选助手。没有作者自建中转或广告统计 SDK。了解 [Chrome 扩展本地存储](https://developer.chrome.com/docs/extensions/reference/api/storage) 和[本机通信](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging)。
 - 只使用你信任的服务并确认有权处理和分享图片。PromptLens 不提供模型额度。API、CLI 的费用、留存与隐私规则由相应服务决定。
 
----
-
-## English
-
-**PromptLens for desktop Chrome and Edge** turns a webpage image, local file or pasted screenshot into editable Chinese, English and JSON prompts. Generate on the same page or open the studio to compare versions, reuse a style and export the result. The interface is in Chinese.
-
-### Install or update
-
-- **New installation** — [Download the standard 1.5.0 ZIP](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0.zip). Extract it to a permanent location. Enable Developer mode in `chrome://extensions` or `edge://extensions`, choose Load unpacked and select the inner **PromptLens** directory containing `manifest.json`. Refresh open tabs.
-- **Upgrading from public 1.0.x, 1.1.x or any upgrade-1.x package** — [Use the in-place upgrade ZIP](https://github.com/binghe1980/PromptLens/releases/download/v1.5.0/PromptLens-v1.5.0-upgrade-1.x.zip). Back up important images separately. Keep the browser open with Developer mode enabled. Close the studio and settings, replace the contents of the existing extension directory without changing its path, then reload the extension. Check that its ID is unchanged. Do not uninstall first. Users of the 1.4.0 standard ZIP or a fixed-ID Dev build should follow the same steps with the standard ZIP.
-- Only the optional CLI bridge requires an Apple Silicon Mac. API users can skip both command files. Keep a working 1.4.0 bridge. Update older bridges using the included installer. GitHub’s source archives contain documentation and screenshots only.
-
-### Choose services independently
-
-Open Settings (设置). You can use a vision API and a CLI image generator together or configure only the task you need. No automatic provider switching.
-
-| Task | Required API support |
-| --- | --- |
-| Vision and style extraction | Chat Completions with `image_url` input. Comparison requires two images |
-| Text to image | Synchronous `/images/generations` with Base64 or an HTTPS image URL |
-| Reference and revision | `/images/edits` with image permissions |
-
-Enter the base URL, your key and model ID. Remote endpoints require HTTPS and must respond directly. Vision settings are saved after a randomized image test. Saving generation settings does not generate an image. Testing generation submits a billable request after confirmation. The [Kie AI](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) link in this guide includes a referral parameter. Verify compatibility and pricing with your provider.
-
-For CLI use, sign in to Codex or Antigravity (agy) first. Run `安装连接组件.command` once. With the legacy upgrade ZIP, copy the extension ID from Settings and paste it when prompted. Return to Settings, check connectivity and save each selection. The helper has an ad hoc signature and is not notarized by Apple. If blocked, keep system protections enabled and use the API option. CLI tools can still transmit data to cloud services and consume account quota.
-
-### Hover to extract a prompt
-
-Hover over a large image and click the **PromptLens icon with the orange dot** near the upper-right corner. It disappears when you move away, scroll or press Esc. Hovering alone never sends an image to a model or uses your quota. The icon also works on some linked cards where the browser shows only link actions.
-
-The first screenshot shows analysis in progress. The second shows the editable prompt and the open history panel. Open either image to see the full screenshot.
-
-<p align="center"><a href="assets/analyzing.png"><img src="assets/analyzing.png" width="52%" alt="Analysis in progress with elapsed time"></a> <a href="assets/prompt-history.png"><img src="assets/prompt-history.png" width="33%" alt="Editable prompt, negative prompt, history and generation size"></a></p>
-
-### Create, compare and keep the results
-
-1. You can also right-click an image and choose PromptLens. If the icon is missing on a canvas, small image or layered card, open the toolbar panel to select a local file or paste a screenshot you have permission to use. Edit the prompt, switch languages or copy negative prompts separately.
-2. Click the right side of the orange button to choose ratio and target size. Click the left side to generate. Automatic generation is off by default and only applies to new successful analyses. Opening history or the studio never starts a generation.
-3. Use **调整这张** to submit the selected image with a change request. Each success keeps a new version. Compare side by side or drag the slider. **分析差异** sends both images to your vision service. Review the suggested edits before manually generating again.
-4. In style mode, extract the style from a reference, lock its description and change the subject. The lock protects the text and cannot guarantee identical results. Save styles for later or start from a blank prompt.
-5. **另存为** exports the original, PNG, JPEG or WebP. Choose a destination and optionally shrink the long edge without upscaling. Requested generation sizes are targets. Check actual dimensions on the result.
-
-### Privacy and storage
-
-The studio comparison shows two existing outputs from one revision workflow, reopened in a clean profile. No new images were generated for this guide. The original reference photograph and credentials are excluded.
-
-Credentials stay in local extension storage, separate from the webpage. They are sent to your configured API for authentication. Protect the browser profile as local storage is not a password vault. Vision requests use re-encoded pixels without source URLs. Image edits may include original file metadata. Use trusted sites and services. Interrupted requests may still incur charges. Check the provider before retrying.
-
-**我的创作** lists successful creations and separates drafts. Back up images before deleting records or uninstalling. Deleting a group removes local originals, previews and eligible linked history. CLI cleanup is separately opt-in and requires verification and confirmation. Only selected verified files are moved to macOS Trash. Check other browser profiles first. Exported files and cloud history stay separate.
-
-## 授权 · License
+## 授权
 
 PromptLens 采用[专有使用许可](LICENSE)，允许个人及内部工作流使用未修改的正式版本。未经授权不得转售、再分发、修改或衍生开发。随附第三方组件按各自许可使用，见包内 THIRD-PARTY-NOTICES.txt。
-
-PromptLens is proprietary. Personal and internal use of unmodified official releases is permitted under the [license](LICENSE). Third-party notices are included with each ZIP.
