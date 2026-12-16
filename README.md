@@ -1,4 +1,14 @@
-# PromptLens
+<p align="center">
+  <img src="assets/promptlens-banner.png" alt="PromptLens — Turn Images Into Prompts" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/binghe1980/PromptLens/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/binghe1980/PromptLens?display_name=tag&amp;style=plastic&amp;color=007ec6"></a>
+  <a href="#安装与升级"><img alt="Platform: Chrome | Edge" src="https://img.shields.io/badge/Platform-Chrome%20%7C%20Edge-007ec6?style=plastic"></a>
+  <a href="https://github.com/binghe1980/PromptLens/releases/download/v1.4.0/PromptLens-v1.4.0.zip"><img alt="ZIP Size: 412 KiB" src="https://img.shields.io/badge/ZIP%20Size-412%20KiB-4c1?style=plastic"></a>
+  <a href="#配置识图和生图"><img alt="Mode: API | CLI" src="https://img.shields.io/badge/Mode-API%20%7C%20CLI-007ec6?style=plastic"></a>
+  <a href="LICENSE"><img alt="License: Proprietary" src="https://img.shields.io/badge/License-Proprietary-4c1?style=plastic"></a>
+</p>
 
 **看图提取提示词，改完就在原网页生图。** 适用于桌面版 Chrome 和 Edge。
 
