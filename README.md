@@ -80,7 +80,7 @@ Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再�
 ### Kie AI 识图配置
 
 > [!TIP]
-> **[前往 Kie AI 获取 API Key](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4) · 商业推广链接**
+> **[前往 Kie AI 获取 API Key](https://kie.ai?ref=c901b57c3461c56c8bb112b98a9c81c4)**
 >
 > 如果你想用一把密钥尝试不同的识图模型，可在 Kie AI 开通服务。打开 PromptLens 设置，在「识图方式」选择「外部 API」，再从下方选一组配置。
 >
