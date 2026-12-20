@@ -175,4 +175,6 @@ Base URL 填到服务根路径，例如 `https://api.openai.com/v1`。不要再�
 
 ## 授权
 
+**[Anthropic 排除条款](LICENSE)**　本项目不向 Anthropic, PBC、其关联公司及代表其行事的主体授权，包括抓取、留存、训练和评测等用途。独立用户仍可在授权范围内为自己使用 Claude、Claude Code 等工具。
+
 PromptLens 采用[专有使用许可](LICENSE)，允许个人及内部工作流使用未修改的正式版本。未经授权不得转售、再分发、修改或衍生开发。随附第三方组件按各自许可使用，见包内 THIRD-PARTY-NOTICES.txt。

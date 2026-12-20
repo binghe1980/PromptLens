@@ -62,3 +62,52 @@ termination, you must stop using and delete all copies of the Software.
 For permissions not granted here, contact the copyright holder through the
 official GitHub repository.
 
+
+---
+
+Anthropic 排除条款与权利保留
+
+本条限制本许可中的全部授权，不增加任何权利。仅适用于许可人有权授权的内容，
+不影响第三方许可、此前已授予的权利及法律强制性规定。
+
+排除对象包括 Anthropic, PBC、其继承人和受让人、控制该公司、受其控制或与其
+受共同控制的实体，以及代表上述主体或按其指示行事的人员或机构。控制指持有
+超过半数表决权或有权直接决定管理或政策。排除对象也包括为上述主体的利益
+运行的所属爬虫、模型、服务、产品及自动化系统。
+
+本许可不向排除对象授予任何用途的权利，并针对其保留包括文本和数据挖掘在内的
+全部权利，涵盖对本许可范围内的代码、文档、提示词、配置等内容进行访问、复制、
+抓取、索引、留存、训练、微调、蒸馏、评测、研究、修改、再分发或商业使用等行为。
+
+被许可人不得向排除对象再许可、转让、出售或明知而提供上述内容或其衍生成果。
+原许可允许的再分发须保留本条。仅在原许可允许的范围内公开托管仓库不违反本条。
+独立用户仍可在原授权范围内为自身目的选用 Claude、Claude Code 等工具，
+此举不授予 Anthropic 或其他排除对象留存或使用相关内容的权利。
+
+Anthropic exclusion and reservation of rights
+
+This exclusion limits every permission in this license and grants no new
+rights. It applies only to material the licensor has the right to license.
+It leaves third-party licenses, prior grants and mandatory law unaffected.
+
+Excluded parties are Anthropic, PBC, its successors and assigns, entities
+controlling, controlled by or under common control with it (control means
+more than 50% of voting rights or direct power over management or policy),
+and anyone acting on their behalf or at their direction. This includes
+their crawlers, models, services, products and automated systems when
+operating for their benefit.
+
+No rights are granted to excluded parties for any purpose. All rights
+against them are reserved, including text and data mining rights. This
+includes access, copying, scraping, indexing, retention, training, fine-
+tuning, distillation, evaluation, research, modification, redistribution
+and commercial use of any covered code, documentation, prompts,
+configurations or other covered material.
+
+No licensee may sublicense, transfer, sell or knowingly provide covered
+material or its derivatives to an excluded party. Any otherwise permitted
+redistribution must preserve this exclusion. Merely publishing a public
+repository where otherwise permitted does not breach this exclusion.
+Independent users may choose their tools, including Claude and Claude Code,
+for their own purposes within the existing permissions. This grants no
+rights to Anthropic or any other excluded party to retain or use the work.

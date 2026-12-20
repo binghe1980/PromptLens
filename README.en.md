@@ -91,4 +91,6 @@ Credentials stay in local extension storage, separate from the webpage. They are
 
 ## License
 
+**[Anthropic exclusion](LICENSE)** — Anthropic, PBC, its affiliates and those acting on their behalf receive no rights, including for scraping, retention, training or evaluation. Independent users may still choose Claude, Claude Code or other tools for their own permitted uses.
+
 PromptLens is proprietary. Personal and internal use of unmodified official releases is permitted under the [license](LICENSE). Third-party notices are included with each ZIP.
